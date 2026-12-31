@@ -24,12 +24,3 @@ intervals. LilyPond quarter-tone names are exact only to 50 cents.
 
 Open `index.html` in a browser. Everything runs locally; imports, autosave,
 and exports stay on your machine.
-
-## Layouts
-
-Three layouts co-exist as divisions you can combine and order:
-Introduction (whole piece in order), Unique sections (each distinct section
-once, with play-order instructions and variants), and Instrument sheets
-(one musician's lines bold in color, the rest grayed, with a pitch list for
-tuning custom instruments). Annotations (scale system & legend, chord table)
-print after the score.
