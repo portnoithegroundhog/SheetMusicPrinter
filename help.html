@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Music Printer — Help</title>
+<style>
+body{font-family:Georgia,serif;background:#fdf8ee;color:#1d2a26;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;line-height:1.55}
+h1{font-size:1.9rem;margin-bottom:.2rem} h2{margin-top:2rem;color:#0e3b2e}
+a{color:#0b6e5d} .addr{color:#666;font-size:.9em}
+code{background:#f0e6d2;padding:.1em .35em;border-radius:3px}
+</style>
+</head>
+<body>
+<h1>Sheet Music Printer &amp; Player</h1>
+<p>Import a song, label its sections and lines, hear it back, and print a
+proportional score. Everything runs in your browser; your files stay on your
+machine.</p>
+<p><a href="./">Open the Sheet Music Printer</a> <span class="addr">score.egs3.dev</span></p>
+
+<h2>1. Get music to import</h2>
+<p>The printer reads JSON from music editors, plus MusicXML, LilyPond, and
+MIDI. If you have no file yet, compose one:</p>
+<ul>
+<li><a href="https://stack.egs3.dev/">Stack</a> — record a melody in any
+scale, stack voices by interval, export JSON.</li>
+<li><a href="https://bars.egs3.dev/">Bar Builder</a> — build bars and phrases
+by duration and degree, assemble a song, export JSON.</li>
+</ul>
+<p><strong>Pitch fidelity:</strong> non-12-TET intervals need a format that
+stores pitch itself. Editor JSON carries exact frequencies and is the truth.
+MIDI carries semitone numbers plus pitch bend and may not reproduce the
+intervals.</p>
+
+<h2>2. Import</h2>
+<p>Choose a file, drag it onto the page, or paste JSON. The announcement tells
+you what was read: notes per line, duration, scale, and anything left out.
+The header always shows which file is loaded.</p>
+
+<h2>3. Lines</h2>
+<p>Every voice is its own line. Give each a role (Melody, Harmony, Bass),
+an instrument name for musicians, a player voice (timbre), a color, and a
+stereo pan. Assigning one harmony line as Melody swaps it with the current
+melody only; every other line stays put. Mute and solo are per line.</p>
+
+<h2>4. Structural sections</h2>
+<p>Drag on the timeline or score to select a range, name it (intro, verse,
+chorus…), and add it. Zoom the timeline for accurate selections in long
+pieces. Tick <em>Omit</em> to skip a section in playback, print, and every
+export — it stays in the app so you can bring it back.</p>
+
+<h2>5. Playback</h2>
+<p>Play, click the score to play from there, set volume (starts at 15%) and
+speed. <em>Choke previous note</em> makes written rests silent; turn it off to
+hear natural release tails.</p>
+
+<h2>6. Score &amp; print</h2>
+<p>Set title, composer, paper, and margins. Noteheads: plain wedges for
+unquantized music, flagged heads when the source is quantized — or force
+either. Pick a color scheme that reads on white paper. If the file's BPM was
+wrong, correct it here: relabel only when the times already play right,
+rescale when the times are wrong. The preview shows the result before you
+apply.</p>
+<p><strong>Prepare paper copy</strong> shows the exact print pages. Press
+Ctrl/Cmd+P and save as PDF or print. The score comes first, then the scale
+system &amp; legend and chord table.</p>
+
+<h2>7. Editor form</h2>
+<p>Check, correct, and complete the song's information: identity, scale,
+tempo, lines, sections, provenance. Each field is marked stated, inferred, or
+corrected. Editing the form changes metadata only, never notes. To fix a MIDI
+import's pitches, declare the scale pattern and root, then Retune.</p>
+
+<h2>8. Export</h2>
+<p>Save project JSON to reopen later with everything intact, or download the
+SVG score (the project rides inside it). Omitted sections are excluded from
+every export.</p>
+
+<h2>Reading the score</h2>
+<p>Horizontal position is time in seconds; blank space is silence. Each line
+has its own color, with a legend at each system. The scale system &amp;
+legend after the score shows every degree with frequency and cents, the
+lines that use it, and their voices and pans. The chord table lists chords in
+order of first appearance, grouped by family, each recipe written as relative
+distances from the voice below.</p>
+</body>
+</html>
